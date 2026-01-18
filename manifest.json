@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Clipboard Screenshot",
+  "version": "1.0",
+  "permissions": ["activeTab", "scripting"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "commands": {
+    "capture": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+X"
+      },
+      "description": "Capture to clipboard"
+    }
+  }
+}
